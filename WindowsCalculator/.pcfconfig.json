@@ -1,0 +1,11 @@
+{
+  "profiles": [
+    {
+      "name": "TechLabsCalculator",
+      "startCommand": "",
+      "parameters": {
+        "watch": ""
+      }
+    }
+  ]
+}

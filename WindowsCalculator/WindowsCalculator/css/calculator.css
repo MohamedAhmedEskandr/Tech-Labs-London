@@ -1,0 +1,286 @@
+/* ============================================================
+   Windows Calculator PCF Control
+   Pixel-accurate Windows 11 Standard Calculator dark theme
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@200;300;400;600&display=swap');
+
+/* ── Wrapper ─────────────────────────────────────────── */
+.calc-wrapper {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #202020;
+  border-radius: 8px;
+  width: 322px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.7);
+  user-select: none;
+  -webkit-user-select: none;
+  position: relative;
+}
+
+/* ── Title bar ──────────────────────────────────────── */
+.calc-titlebar {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 4px 0 12px;
+  background: #202020;
+  flex-shrink: 0;
+}
+
+.calc-hamburger {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 0;
+  flex-shrink: 0;
+  transition: background 0.1s;
+}
+.calc-hamburger:hover { background: rgba(255,255,255,0.08); }
+
+.calc-titlebar-title {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 400;
+  color: #ffffff;
+  padding-left: 4px;
+  letter-spacing: 0.1px;
+}
+
+.calc-titlebar-controls {
+  display: flex;
+}
+.calc-titlebar-controls button {
+  width: 46px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.1s;
+}
+.calc-titlebar-controls button:hover { background: rgba(255,255,255,0.08); }
+.calc-titlebar-controls .ctrl-close:hover { background: #c42b1c; }
+
+/* ── Mode header ──────────────────────────────────── */
+.calc-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px 0 16px;
+}
+
+.calc-mode-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.1px;
+}
+
+.calc-history-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.1s;
+}
+.calc-history-btn:hover { background: rgba(255,255,255,0.08); }
+
+/* ── Display ─────────────────────────────────────── */
+.calc-display {
+  padding: 8px 16px 12px;
+  text-align: right;
+  flex-shrink: 0;
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.calc-expression {
+  font-size: 12px;
+  font-weight: 400;
+  color: #8a8a8a;
+  min-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  text-align: right;
+}
+
+.calc-result {
+  font-size: 52px;
+  font-weight: 200;
+  color: #ffffff;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  text-align: right;
+  transition: font-size 0.08s ease;
+}
+.calc-result.sz-md  { font-size: 36px; letter-spacing: -1px; }
+.calc-result.sz-sm  { font-size: 24px; letter-spacing: 0; }
+.calc-result.sz-xs  { font-size: 18px; letter-spacing: 0; }
+
+/* ── Button areas ────────────────────────────────── */
+
+/* Memory row — 6 equal columns */
+.calc-mem-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+/* Main button grid — 4 equal columns */
+.calc-main-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  padding: 4px 4px 4px;
+  flex: 1;
+}
+
+/* ── Base button ────────────────────────────────── */
+.calc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.06s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.calc-btn:focus-visible {
+  outline: 2px solid #60cdff;
+  outline-offset: -2px;
+}
+
+/* Hover overlay */
+.calc-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: transparent;
+  transition: background 0.06s ease;
+  pointer-events: none;
+}
+.calc-btn:hover::before  { background: rgba(255,255,255,0.06); }
+.calc-btn:active::before { background: rgba(255,255,255,0.00); }
+.calc-btn:active          { filter: brightness(0.88); }
+
+/* ── Memory buttons (very small, transparent bg) ── */
+.calc-btn-mem {
+  background: transparent;
+  color: #888888;
+  font-size: 12px;
+  font-weight: 600;
+  height: 40px;
+  letter-spacing: 0.2px;
+}
+.calc-btn-mem:hover::before { background: rgba(255,255,255,0.07); }
+
+/* ── Gray utility buttons (%, CE, C, ⌫, 1/x, x², √x) */
+.calc-btn-gray {
+  background: #313131;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+/* ── Dark number buttons ─────────────────────────── */
+.calc-btn-dark {
+  background: #3b3b3b;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 300;
+}
+
+/* ── Operator buttons (+, −, ×, ÷) ──────────────── */
+.calc-btn-op {
+  background: #313131;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 300;
+}
+.calc-btn-op.active {
+  background: #ffffff;
+  color: #1a1a1a;
+}
+.calc-btn-op.active::before { display: none; }
+.calc-btn-op.active:hover { filter: brightness(0.92); }
+
+/* ── Equals button (blue) ───────────────────────── */
+.calc-btn-eq {
+  background: #4cc2ff;
+  color: #003a52;
+  font-size: 22px;
+  font-weight: 400;
+}
+.calc-btn-eq:hover::before { background: rgba(0,0,0,0.08); }
+.calc-btn-eq:active { filter: brightness(0.9); }
+
+/* ── Zero (spans 2 cols, left-aligned text) ──────── */
+.calc-btn-zero {
+  grid-column: span 2;
+  justify-content: flex-start;
+  padding-left: 26px;
+  font-size: 22px;
+  font-weight: 300;
+}
+
+/* ── Ripple ─────────────────────────────────────── */
+@keyframes calc-ripple {
+  from { transform: scale(0); opacity: 0.35; }
+  to   { transform: scale(3); opacity: 0; }
+}
+.calc-ripple {
+  position: absolute;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  background: rgba(255,255,255,0.25);
+  animation: calc-ripple 0.38s ease-out forwards;
+  pointer-events: none;
+}
+.calc-btn-eq .calc-ripple {
+  background: rgba(0,0,0,0.15);
+}

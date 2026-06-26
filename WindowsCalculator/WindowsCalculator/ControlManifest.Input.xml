@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="TechLabs" constructor="WindowsCalculator" version="1.0.0" display-name-key="WindowsCalculator_Display_Key" description-key="WindowsCalculator_Desc_Key" control-type="standard" api-version="1.2.2">
+    <property name="value" display-name-key="value_Display_Key" description-key="value_Desc_Key" of-type="Decimal" usage="bound" required="true" />
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/calculator.css" order="1" />
+    </resources>
+  </control>
+</manifest>
